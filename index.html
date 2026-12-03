@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="513 Music Bar: hambúrgueres artesanais e tradicionais, música boa e clima de bar em Santana do Paraíso, MG. Peça pelo WhatsApp.">
+  <title>513 Music Bar | Hambúrguer de verdade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #ffc400;
+      --yellow-dark: #e4ad00;
+      --black: #141414;
+      --graphite: #202020;
+      --white: #fff;
+      --muted: #bbb8b1;
+      --green: #20b85a;
+      --green-dark: #159447;
+      --paper: #f5f2e9;
+      --shadow: 0 18px 44px #0003;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { overflow-x: clip; margin: 0; color: var(--white); background: var(--black); font: 500 16px/1.55 "DM Sans", sans-serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .section { padding: 82px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 10px; font-size: .79rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .section-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 0 0 10px; font: 900 clamp(2.4rem, 6vw, 4.2rem)/.95 "Barlow Condensed", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+    .section-heading p { max-width: 580px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
+    .btn { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 9px; padding: 12px 20px; border: 0; border-radius: 999px; font-weight: 900; text-align: center; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 9px 22px #0003; }
+    .btn-yellow { color: var(--black); background: var(--yellow); }
+    .btn-green { color: var(--white); background: var(--green); }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-outline { border: 2px solid #ffffffb3; color: var(--white); background: transparent; }
+    .btn-dark { color: var(--white); background: var(--black); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid #00aaff;
+      outline-offset: 3px;
+    }
+    .icon { width: 21px; height: 21px; flex: 0 0 auto; fill: currentColor; }
+
+    /* Barra fixa e selo */
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid #ffffff17; background: #141414f2; backdrop-filter: blur(12px); }
+    .header-inner { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand-seal { display: grid; width: 53px; height: 53px; place-content: center; border: 3px dotted var(--yellow); border-radius: 50%; outline: 1px solid var(--yellow); outline-offset: 3px; color: var(--yellow); background: var(--black); text-align: center; }
+    .brand-seal svg { width: 19px; height: 19px; margin: 0 auto 1px; }
+    .brand-seal span { font: 900 .75rem/.85 "Barlow Condensed", sans-serif; letter-spacing: .08em; }
+    .brand-wordmark { font: 900 1.25rem/.9 "Barlow Condensed", sans-serif; letter-spacing: .05em; }
+    .brand-wordmark small { display: block; margin-top: 5px; color: var(--yellow); font: 800 .66rem/1 "DM Sans", sans-serif; letter-spacing: .16em; }
+    .desktop-nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 32px); }
+    .desktop-nav a { color: #f1eee7; font-size: .9rem; font-weight: 800; }
+    .desktop-nav a:hover { color: var(--yellow); }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .cart-open { position: relative; display: inline-flex; min-width: 45px; min-height: 45px; align-items: center; justify-content: center; gap: 5px; padding: 7px 10px; border: 1px solid #ffffff38; border-radius: 999px; color: var(--white); background: #ffffff0a; font-weight: 900; }
+    .cart-count { display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border-radius: 50px; color: var(--black); background: var(--yellow); font-size: .72rem; }
+    .header-order { min-height: 44px; padding: 9px 15px; font-size: .85rem; }
+    .menu-toggle { display: none; min-width: 45px; min-height: 45px; border: 1px solid #ffffff38; border-radius: 50%; color: var(--white); background: #ffffff0a; font-size: 1.35rem; }
+    .mobile-nav { display: none; }
+
+    /* Chamada inicial */
+    .hero { position: relative; overflow: hidden; min-height: 570px; padding: 64px 0 70px; background: radial-gradient(ellipse at 75% 48%, #4a2d13 0, transparent 46%), linear-gradient(110deg, #161616, #202020 62%, #141414); }
+    .hero::after { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(#ffffff09 .7px, transparent .7px); background-size: 5px 5px; content: ""; opacity: .38; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 35px; }
+    .hero-copy { padding: 15px 0; }
+    .hero .eyebrow { color: var(--yellow); }
+    .hero h1 { max-width: 680px; margin: 0; font: 900 clamp(3.2rem, 7vw, 6rem)/.88 "Barlow Condensed", sans-serif; letter-spacing: .005em; text-transform: uppercase; text-shadow: 2px 3px #ffffff12; }
+    .hero h1 span { color: var(--yellow); }
+    .hero-copy > p { max-width: 520px; margin: 20px 0 25px; color: #e0ddd7; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 23px; font-size: .9rem; font-weight: 800; }
+    .music-note { color: var(--yellow); }
+    .status-badge { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 7px 12px; border: 1px solid #ffffff40; border-radius: 99px; background: #ffffff0a; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #40d46c; box-shadow: 0 0 0 4px #40d46c22; }
+    .status-badge.closed .status-dot { background: #ff7468; box-shadow: 0 0 0 4px #ff746822; }
+    .hero-photo { position: relative; max-width: 470px; margin: 0 auto; padding: 11px; border: 1px solid #ffc40050; border-radius: 24px; background: #ffffff0b; transform: rotate(2deg); }
+    .hero-photo img { width: 100%; aspect-ratio: .9/1; border-radius: 16px; object-fit: cover; }
+    .hero-stamp { position: absolute; right: -14px; bottom: 20px; display: grid; width: 104px; height: 104px; place-content: center; border: 4px dashed var(--black); border-radius: 50%; color: var(--black); background: var(--yellow); font: 900 1.15rem/.9 "Barlow Condensed", sans-serif; text-align: center; transform: rotate(9deg); }
+    .hero-stamp small { display: block; margin-top: 5px; font: 900 .67rem/1 "DM Sans", sans-serif; }
+
+    /* Menu em duas áreas, como o cardápio impresso */
+    .menu-section { padding: 0; background: var(--yellow); }
+    .menu-heading { padding: 73px 0 28px; color: var(--black); text-align: center; }
+    .menu-heading .eyebrow { color: #4b3900; }
+    .menu-heading h2 { margin: 0; font: 900 clamp(2.7rem, 7vw, 5rem)/.9 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .menu-heading p { margin: 12px 0 0; font-weight: 700; }
+    .menu-tabs { display: flex; justify-content: center; gap: 10px; padding: 5px 0 31px; }
+    .menu-tab { min-height: 49px; padding: 10px 22px; border: 2px solid var(--black); border-radius: 999px; color: var(--black); background: transparent; font-weight: 900; }
+    .menu-tab[aria-pressed="true"][data-category="Artesanais"] { color: var(--yellow); background: var(--black); }
+    .menu-tab[aria-pressed="true"][data-category="Tradicionais"] { color: var(--yellow); background: var(--black); }
+    .menu-panel { padding: 8px 0 64px; }
+    .menu-panel[hidden] { display: none; }
+    .menu-panel.traditional { color: var(--white); background: var(--black); }
+    .menu-panel.traditional .menu-panel-inner { padding-top: 55px; }
+    .menu-panel-title { display: flex; align-items: center; gap: 12px; margin: 0 0 23px; color: var(--black); font: 900 clamp(2rem, 4vw, 3rem)/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .menu-panel-title::after { height: 2px; flex: 1; background: currentColor; content: ""; opacity: .4; }
+    .traditional .menu-panel-title { color: var(--yellow); }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .menu-item { display: grid; overflow: hidden; grid-template-columns: minmax(115px, .7fr) 1.3fr; min-height: 225px; border: 1px solid #14141426; border-radius: 16px; color: var(--white); background: #191919; box-shadow: 0 7px 18px #0002; }
+    .menu-item img { width: 100%; height: 100%; min-height: 225px; object-fit: cover; }
+    .menu-item-copy { display: flex; min-width: 0; flex-direction: column; padding: 15px; }
+    .item-title { display: flex; align-items: baseline; gap: 7px; }
+    .item-title h3 { margin: 0; color: var(--white); font: 900 1.42rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .price-leader { min-width: 10px; flex: 1; border-bottom: 2px dotted #ffffff87; }
+    .item-price { flex: 0 0 auto; color: var(--white); font: 900 1.22rem/1 "Barlow Condensed", sans-serif; white-space: nowrap; }
+    .item-price small { margin-right: 2px; font: 800 .74rem/1 "DM Sans", sans-serif; }
+    .item-description { margin: 8px 0 14px; color: #d3d0c9; font-size: .9rem; line-height: 1.45; }
+    .item-bottom { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-top: auto; }
+    .item-bottom small { color: #aaa69f; font-size: .73rem; font-weight: 700; }
+    .item-add { min-height: 43px; padding: 9px 14px; font-size: .84rem; }
+    .menu-item details { margin: 0 0 12px; }
+    .menu-item summary { width: fit-content; color: var(--yellow); font-size: .84rem; font-weight: 900; cursor: pointer; }
+    .extra-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; padding-top: 8px; }
+    .extra-option { display: flex; align-items: center; gap: 6px; color: #e7e4dc; font-size: .76rem; font-weight: 700; }
+    .extra-option input { width: 16px; height: 16px; accent-color: var(--yellow); }
+    .traditional .menu-item { border-color: #ffffff25; background: #202020; }
+    .traditional .menu-item img { border-right: 1px solid #ffffff1a; }
+    .traditional .item-add { color: var(--black); background: var(--yellow); }
+    .traditional .price-leader { border-color: #ffffff79; }
+    .additions-strip { margin-top: 25px; padding: 20px; border: 2px dashed #14141475; border-radius: 15px; color: var(--black); background: #ffffff38; }
+    .additions-strip h3 { margin: 0 0 10px; font: 900 1.5rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .addition-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .addition-chip { padding: 6px 11px; border-radius: 999px; background: #fff9dc; font-size: .83rem; font-weight: 900; }
+    .traditional .additions-strip { border-color: #ffc40082; color: var(--white); background: #ffffff09; }
+    .traditional .addition-chip { color: var(--black); background: var(--yellow); }
+    .menu-help { margin: 12px 0 0; font-size: .82rem; font-weight: 700; }
+
+    /* Horários, endereço, rodapé */
+    .hours-section { color: var(--black); background: var(--paper); }
+    .hours-section .section-heading h2 { color: var(--black); }
+    .hours-section .section-heading p { color: #5b5750; }
+    .hours-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .hours-card, .location-card { padding: clamp(20px, 4vw, 32px); border-radius: var(--radius); background: var(--white); box-shadow: 0 10px 30px #0000000c; }
+    .hours-card h3, .location-card h3 { margin: 0 0 16px; font: 900 1.7rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table td { padding: 10px 2px; border-bottom: 1px solid #14141412; font-size: .93rem; }
+    .hours-table td:last-child { font-weight: 800; text-align: right; }
+    .hours-table tr.today { color: var(--black); background: #ffc40038; font-weight: 900; }
+    .hours-table tr.today td:first-child { padding-left: 9px; border-left: 4px solid var(--yellow-dark); }
+    .hours-table tr.today td:last-child { padding-right: 9px; }
+    .hours-table tr:last-child td { border-bottom: 0; }
+    .location-address { margin: 0 0 16px; color: #55514a; }
+    .location-address strong { color: var(--black); }
+    .map-frame { overflow: hidden; min-height: 300px; margin-top: 18px; border-radius: var(--radius); background: #ddd; }
+    .map-frame iframe { display: block; width: 100%; height: 100%; min-height: 300px; border: 0; }
+    .site-footer { padding: 32px 0 88px; border-top: 1px solid #ffffff18; background: #0c0c0c; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-details { color: #d3d0c9; font-size: .88rem; text-align: right; }
+    .footer-details p { margin: 3px 0; }
+    .float-order { position: fixed; z-index: 25; right: 16px; bottom: 16px; display: inline-flex; min-height: 57px; align-items: center; gap: 9px; padding: 11px 18px; border: 3px solid var(--black); border-radius: 999px; color: var(--white); background: var(--green); box-shadow: 0 8px 26px #0007; font-weight: 900; }
+    .float-order:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .float-order .icon { width: 25px; height: 25px; }
+    .reveal { opacity: 0; transform: translateY(17px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Sacola lateral; no celular ocupa a tela toda para facilitar o checkout. */
+    .cart-overlay { position: fixed; z-index: 40; inset: 0; display: none; justify-content: flex-end; background: #000a; }
+    .cart-overlay.open { display: flex; }
+    .cart-panel { overflow-y: auto; width: min(100%, 500px); height: 100%; padding: 20px; color: var(--black); background: var(--paper); box-shadow: -15px 0 40px #0005; animation: panel-in .22s ease-out; }
+    @keyframes panel-in { from { transform: translateX(25px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
+    .cart-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 14px; border-bottom: 2px solid #14141416; }
+    .cart-header h2 { margin: 0; font: 900 2rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+    .cart-close { width: 43px; height: 43px; border: 0; border-radius: 50%; color: var(--black); background: #14141412; font-size: 1.6rem; }
+    .cart-list { display: grid; gap: 12px; padding: 16px 0; }
+    .cart-empty { padding: 24px 12px; border-radius: 14px; color: #68635b; background: var(--white); text-align: center; }
+    .cart-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--white); }
+    .cart-row strong { display: block; font-size: .98rem; }
+    .cart-row small { display: block; margin-top: 3px; color: #635e56; font-size: .8rem; }
+    .cart-qty { display: flex; align-items: center; gap: 9px; }
+    .cart-qty button { width: 36px; height: 36px; border: 1px solid #14141420; border-radius: 50%; color: var(--black); background: #fff; font-size: 1.2rem; font-weight: 900; }
+    .cart-total { display: flex; justify-content: space-between; gap: 10px; margin: 4px 0 17px; padding: 14px 0; border-top: 2px solid #14141424; color: var(--black); font-size: 1.25rem; font-weight: 900; }
+    .checkout-field { display: grid; gap: 6px; margin: 12px 0; font-size: .9rem; font-weight: 900; }
+    .checkout-field input, .checkout-field select, .checkout-field textarea { width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid #14141428; border-radius: 11px; color: var(--black); background: var(--white); }
+    .checkout-field textarea { min-height: 78px; resize: vertical; }
+    .checkout-hint { color: #69635b; font-size: .78rem; font-weight: 500; }
+    .checkout-hidden { display: none; }
+    .checkout-submit { width: 100%; margin-top: 12px; font-size: 1rem; }
+    .toast { position: fixed; z-index: 50; right: 18px; bottom: 88px; display: none; max-width: min(90vw, 380px); padding: 12px 17px; border: 1px solid #ffffff2b; border-radius: 12px; color: var(--white); background: #222; box-shadow: var(--shadow); font-weight: 800; }
+    .toast.show { display: block; animation: toast-in .18s ease-out; }
+    @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; padding: 0; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 900px) {
+      .desktop-nav { gap: 13px; }
+      .desktop-nav a { font-size: .82rem; }
+      .header-order { display: none; }
+      .hero-inner { grid-template-columns: 1fr .8fr; gap: 20px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-item { grid-template-columns: 180px 1fr; min-height: 206px; }
+      .menu-item img { min-height: 206px; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 72px; }
+      body { font-size: 16px; }
+      .container { width: min(100% - 28px, 530px); }
+      .section { padding: 64px 0; }
+      .header-inner { min-height: 68px; gap: 8px; }
+      .desktop-nav { display: none; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .brand-wordmark small { display: none; }
+      .brand-wordmark { font-size: 1.1rem; }
+      .mobile-nav { position: absolute; top: 100%; right: 0; left: 0; padding: 8px 16px 15px; border-bottom: 1px solid #ffffff1c; background: var(--black); box-shadow: 0 12px 25px #0005; }
+      .mobile-nav.open { display: grid; }
+      .mobile-nav a { padding: 12px 4px; border-bottom: 1px solid #ffffff14; font-weight: 900; }
+      .mobile-nav .mobile-order { margin-top: 10px; border: 0; }
+      .hero { min-height: unset; padding: 45px 0 51px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { font-size: clamp(3.2rem, 14vw, 5rem); }
+      .hero-copy > p { margin: 16px 0 19px; }
+      .hero-photo { width: min(90%, 380px); }
+      .hero-photo img { aspect-ratio: 1/1; object-position: center 55%; }
+      .hero-stamp { right: -8px; bottom: 12px; width: 88px; height: 88px; font-size: 1rem; }
+      .menu-heading { padding: 59px 0 21px; }
+      .menu-tabs { position: sticky; z-index: 5; top: 68px; padding: 12px 0 16px; background: var(--yellow); }
+      .menu-tab { min-height: 47px; flex: 1; padding-inline: 10px; }
+      .menu-panel { padding: 5px 0 49px; }
+      .menu-panel.traditional .menu-panel-inner { padding-top: 42px; }
+      .menu-panel-title { font-size: 2.15rem; }
+      .menu-grid { gap: 13px; }
+      .menu-item { grid-template-columns: clamp(116px, 36vw, 142px) minmax(0, 1fr); min-height: 0; border-radius: 14px; }
+      .menu-item img { min-height: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .menu-item-copy { padding: 12px 11px; }
+      .item-title { gap: 5px; }
+      .item-title h3 { font-size: 1.25rem; }
+      .item-price { font-size: 1.1rem; }
+      .item-price small { font-size: .66rem; }
+      .item-description { margin: 7px 0 11px; font-size: .83rem; line-height: 1.4; }
+      .item-bottom { align-items: center; }
+      .item-add { min-height: 42px; padding: 8px 11px; }
+      .item-bottom small { font-size: .68rem; }
+      .extra-options { grid-template-columns: 1fr 1fr; }
+      .extra-option { align-items: flex-start; font-size: .73rem; }
+      .extra-option input { flex: 0 0 auto; margin: 2px 0 0; }
+      .additions-strip { padding: 16px; }
+      .hours-layout { grid-template-columns: 1fr; gap: 14px; }
+      .map-frame, .map-frame iframe { min-height: 265px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-details { text-align: left; }
+      .site-footer { padding-bottom: 94px; }
+      .float-order { right: 11px; bottom: 11px; min-height: 54px; padding: 9px 15px; }
+      .cart-panel { width: 100%; padding: 16px; }
+      .cart-row { gap: 5px; }
+      .cart-qty { gap: 6px; }
+      .toast { right: 12px; bottom: 76px; }
+    }
+    @media (max-width: 365px) {
+      .brand-wordmark { font-size: 1.05rem; }
+      .brand-seal { width: 47px; height: 47px; }
+      .menu-item { grid-template-columns: 96px 1fr; }
+      .item-title h3 { font-size: 1.12rem; }
+      .item-price { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "513 Music Bar",
+    "servesCuisine": "Hambúrgueres",
+    "telephone": "+55-31-9603-9738",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Jamil Selim de Sales, 513",
+      "addressLocality": "Santana do Paraíso",
+      "addressRegion": "MG",
+      "postalCode": "35179-000",
+      "addressCountry": "BR"
+    },
+    "openingHours": ["Mo-Fr 18:00-23:00", "Sa-Su 11:00-15:00", "Sa-Su 18:00-23:00"]
+  }
+  </script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sr-only" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-wheat" viewBox="0 0 24 24"><path d="M12 22V4m0 8c-3.1 0-5-1.6-5-4 3.2 0 5 1.4 5 4Zm0-4c0-3.1 1.7-5 4-5 0 3-1.3 5-4 5Zm0 10c-3.1 0-5-1.6-5-4 3.2 0 5 1.4 5 4Zm0-4c0-3.1 1.7-5 4-5 0 3-1.3 5-4 5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+    <symbol id="icon-wa" viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.5-4.8a8.4 8.4 0 1 1 16-4Zm-8.4-6.2a6.1 6.1 0 0 0-5.2 9.3l.3.5-.9 2.7 2.8-.9.5.3a6.1 6.1 0 1 0 2.5-11.9Zm3.6 8.7c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1a5.8 5.8 0 0 1-2.9-2.5c-.2-.3.2-.3.6-1 .1-.2 0-.3 0-.4L9.7 9c-.2-.5-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3a2.5 2.5 0 0 0-.8 1.8 4.4 4.4 0 0 0 .9 2.3 10 10 0 0 0 3.9 3.4c.5.2.9.4 1.2.4.5.1.9.1 1.2-.1.4-.2 1.1-.5 1.2-1 .2-.5.2-.9.1-1s-.1-.2-.3-.3Z" fill="currentColor"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Zm4 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="513 Music Bar, início">
+        <span class="brand-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wheat"/></svg><span>513<br>MUSIC</span></span>
+        <span class="brand-wordmark">513 MUSIC BAR<small>HAMBÚRGUER • SOM • RESENHA</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a><a href="#horarios">Horários</a><a href="#localizacao">Localização</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-open" id="cart-open" type="button" aria-label="Abrir carrinho">
+          <svg class="icon"><use href="#icon-bag"/></svg><span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a class="btn btn-green header-order whatsapp-link" href="#" data-message="Olá, 513 Music Bar! Gostaria de fazer um pedido."><svg class="icon"><use href="#icon-wa"/></svg> Pedir pelo WhatsApp</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile">
+      <a href="#cardapio">Cardápio</a><a href="#horarios">Horários</a><a href="#localizacao">Localização</a>
+      <a class="btn btn-green mobile-order whatsapp-link" href="#" data-message="Olá, 513 Music Bar! Gostaria de fazer um pedido.">Pedir pelo WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">🎸 Hambúrguer, som e resenha</span>
+          <h1>Hambúrguer de verdade, <span>música boa</span> e clima de bar</h1>
+          <p>Lanches artesanais e tradicionais preparados para matar a fome e acompanhar a sua noite em Santana do Paraíso.</p>
+          <div class="hero-actions">
+            <a class="btn btn-yellow whatsapp-link" href="#" data-message="Olá, 513 Music Bar! Gostaria de fazer um pedido."><svg class="icon"><use href="#icon-wa"/></svg> Fazer pedido no WhatsApp</a>
+            <a class="btn btn-outline" href="#cardapio">Ver cardápio ↓</a>
+          </div>
+          <div class="hero-meta">
+            <span class="music-note">♫ Som ligado, chapa quente</span>
+            <span class="status-badge" id="status-badge"><span class="status-dot"></span><span id="open-status">Verificando horário...</span></span>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/burgers/513-burguer.jpg" alt="513 Burguer artesanal com bacon, queijo, salada e fritas" fetchpriority="high">
+          <span class="hero-stamp">CHAPA<br>QUENTE<small>DESDE SEMPRE</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="cardapio">
+      <div class="menu-heading container">
+        <span class="eyebrow">🍔 O cardápio da casa</span>
+        <h2>Escolha seu próximo favorito</h2>
+        <p>Artesanais caprichados ou tradicionais do jeitinho que você gosta.</p>
+      </div>
+      <div class="menu-tabs container" role="tablist" aria-label="Categorias do cardápio">
+        <button class="menu-tab" type="button" role="tab" id="tab-artesanais" aria-controls="panel-artesanais" aria-selected="true" aria-pressed="true" data-category="Artesanais">Artesanais</button>
+        <button class="menu-tab" type="button" role="tab" id="tab-tradicionais" aria-controls="panel-tradicionais" aria-selected="false" aria-pressed="false" data-category="Tradicionais">Tradicionais</button>
+      </div>
+      <section class="menu-panel" id="panel-artesanais" role="tabpanel" aria-labelledby="tab-artesanais">
+        <div class="container menu-panel-inner">
+          <h2 class="menu-panel-title">Lanches artesanais</h2>
+          <div class="menu-grid" id="artesanais-grid"></div>
+          <div class="additions-strip" id="additions-artesanais"></div>
+        </div>
+      </section>
+      <section class="menu-panel traditional" id="panel-tradicionais" role="tabpanel" aria-labelledby="tab-tradicionais" hidden>
+        <div class="container menu-panel-inner">
+          <h2 class="menu-panel-title">Lanches tradicionais</h2>
+          <div class="menu-grid" id="tradicionais-grid"></div>
+          <div class="additions-strip" id="additions-tradicionais"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="section hours-section" id="horarios">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">🕒 A chapa tem hora marcada</span>
+          <h2>Quando a fome chamar</h2>
+          <p>Confira o horário de hoje e vem curtir com a gente.</p>
+        </div>
+        <div class="hours-layout reveal">
+          <div class="hours-card">
+            <h3>Horários da semana</h3>
+            <table class="hours-table"><tbody id="hours-table"></tbody></table>
+          </div>
+          <div class="location-card" id="localizacao">
+            <h3>Chega mais no 513</h3>
+            <p class="location-address"><strong>513 Music Bar</strong><br>R. Jamil Selim de Sales, 513 – Cidade Nova<br>Santana do Paraíso – MG · CEP 35179-000</p>
+            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Jamil+Selim+de+Sales,+513,+Cidade+Nova,+Santana+do+Para%C3%ADso,+MG" target="_blank" rel="noopener noreferrer">Como chegar ↗</a>
+          </div>
+        </div>
+        <div class="map-frame reveal">
+          <iframe title="Mapa do 513 Music Bar em Santana do Paraíso" src="https://maps.google.com/maps?q=R.%20Jamil%20Selim%20de%20Sales%2C%20513%2C%20Cidade%20Nova%2C%20Santana%20do%20Para%C3%ADso%2C%20MG&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio" aria-label="513 Music Bar, voltar ao início">
+        <span class="brand-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wheat"/></svg><span>513<br>MUSIC</span></span>
+        <span class="brand-wordmark">513 MUSIC BAR<small>HAMBÚRGUER • SOM • RESENHA</small></span>
+      </a>
+      <div class="footer-details">
+        <p>R. Jamil Selim de Sales, 513 – Cidade Nova, Santana do Paraíso – MG</p>
+        <p><a href="tel:+553196039738">+55 (31) 9603-9738</a></p>
+        <p>© <span id="year"></span> 513 Music Bar</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="float-order whatsapp-link" href="#" data-message="Olá, 513 Music Bar! Gostaria de fazer um pedido." aria-label="Fazer pedido pelo WhatsApp"><svg class="icon"><use href="#icon-wa"/></svg><span>Fazer pedido</span></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-header"><h2 id="cart-title">Seu pedido</h2><button class="cart-close" id="cart-close" type="button" aria-label="Fechar carrinho">×</button></div>
+      <div class="cart-list" id="cart-list"></div>
+      <div class="cart-total"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+      <label class="checkout-field">Seu nome <span class="checkout-hint">opcional</span><input id="customer-name" type="text" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <label class="checkout-field">Como vai receber?
+        <select id="order-mode"><option value="Retirada no local">Retirada no local</option><option value="Entrega">Entrega</option></select>
+      </label>
+      <label class="checkout-field checkout-hidden" id="address-field">Endereço para entrega <span class="checkout-hint">opcional — informe se preferir</span><input id="customer-address" type="text" autocomplete="street-address" placeholder="Rua, número e bairro"></label>
+      <label class="checkout-field">Forma de pagamento
+        <select id="payment-method"><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão">Cartão</option><option value="Combinar pelo WhatsApp">Combinar pelo WhatsApp</option></select>
+      </label>
+      <label class="checkout-field checkout-hidden" id="change-field">Troco para quanto? <span class="checkout-hint">opcional</span><input id="change-for" type="text" inputmode="decimal" placeholder="Ex.: R$ 50,00"></label>
+      <label class="checkout-field">Observações <span class="checkout-hint">opcional, ex.: sem cebola</span><textarea id="order-notes" placeholder="Algum detalhe para preparar seu pedido?"></textarea></label>
+      <button class="btn btn-green checkout-submit" id="send-order" type="button"><svg class="icon"><use href="#icon-wa"/></svg> Enviar pedido no WhatsApp</button>
+    </aside>
+  </div>
+
+  <script>
+    // Edite aqui os dados do WhatsApp, horários, lanches e adicionais.
+    const WHATSAPP = "553196039738";
+    const HORARIOS = {
+      "segunda-feira": [["18:00", "23:00"]],
+      "terça-feira": [["18:00", "23:00"]],
+      "quarta-feira": [["18:00", "23:00"]],
+      "quinta-feira": [["18:00", "23:00"]],
+      "sexta-feira": [["18:00", "23:00"]],
+      "sábado": [["11:00", "15:00"], ["18:00", "23:00"]],
+      "domingo": [["11:00", "15:00"], ["18:00", "23:00"]]
+    };
+    const ADICIONAIS = [
+      { id: "bife", name: "Bife", price: 4 },
+      { id: "bacon", name: "Bacon", price: 4 },
+      { id: "cheddar", name: "Cheddar", price: 4 },
+      { id: "mussarela", name: "Mussarela", price: 4 },
+      { id: "ovo", name: "Ovo", price: 4 },
+      { id: "bife-artesanal", name: "Bife artesanal", price: 5 }
+    ];
+    const MENU = [
+      { id: "burguer-kids", category: "Artesanais", name: "Burguer Kids", description: "Pão de brioche, bife, mussarela e fritas.", price: 17.90, image: "assets/burgers/burguer-kids.jpg", fries: true },
+      { id: "salada-burguer", category: "Artesanais", name: "Salada Burguer", description: "Pão de brioche, ovo, mussarela, cebola caramelizada, alface, tomate, molho verde e fritas.", price: 20.50, image: "assets/burgers/salada-burguer.jpg", fries: true },
+      { id: "burguer-classico", category: "Artesanais", name: "Burguer Clássico", description: "Pão de brioche, bife, mussarela, alface, tomate, molho verde e fritas.", price: 22.50, image: "assets/burgers/burguer-classico.jpg", fries: true },
+      { id: "mussaegg-burguer", category: "Artesanais", name: "Mussaegg Burguer", description: "Pão de brioche, bife, mussarela, ovo, alface, tomate, molho verde e fritas.", price: 24.50, image: "assets/burgers/mussaegg-burguer.jpg", fries: true },
+      { id: "bacon-burguer-artesanal", category: "Artesanais", name: "Burguer Bacon", description: "Pão de brioche, bife, bacon, alface, tomate, molho verde e fritas.", price: 25.50, image: "assets/burgers/bacon-artesanal.jpg", fries: true },
+      { id: "513-raiz", category: "Artesanais", name: "513 Raiz", description: "Pão de brioche, bife, bacon, cheddar, banana da terra, molho da casa, alface, tomate e fritas.", price: 26.90, image: "assets/burgers/513-raiz.jpg", fries: true },
+      { id: "especial-burguer", category: "Artesanais", name: "Especial Burguer", description: "Pão, bife, cheddar, ovo, bacon, alface, tomate, molho verde e fritas.", price: 30.50, image: "assets/burgers/especial-burguer.jpg", fries: true },
+      { id: "513-burguer", category: "Artesanais", name: "513 Burguer", description: "Pão de brioche, 2 bifes, bacon, cheddar, cebola caramelizada, alface, tomate, molho verde e fritas.", price: 35.50, image: "assets/burgers/513-burguer.jpg", fries: true },
+      { id: "hamburguer", category: "Tradicionais", name: "Hamburguer", description: "Pão, bife, batata palha, alface, tomate e milho verde.", price: 11.90, image: "assets/burgers/hamburguer-tradicional.jpg" },
+      { id: "x-burguer", category: "Tradicionais", name: "X-Burguer", description: "Pão, bife, mussarela, batata palha, alface, tomate e milho verde.", price: 14.90, image: "assets/burgers/x-burguer.jpg" },
+      { id: "egg-burguer", category: "Tradicionais", name: "Egg Burguer", description: "Pão, bife, ovo, batata palha, alface, tomate e milho verde.", price: 14.90, image: "assets/burgers/egg-burguer.jpg" },
+      { id: "bacon-burguer", category: "Tradicionais", name: "Bacon Burguer", description: "Pão, bife, bacon, batata palha, alface, tomate e milho verde.", price: 15.90, image: "assets/burgers/bacon-burguer-tradicional.jpg" },
+      { id: "x-calabresa", category: "Tradicionais", name: "X-Calabresa", description: "Pão, bife, calabresa, mussarela, batata palha, alface, tomate e milho verde.", price: 16.90, image: "assets/burgers/x-calabresa.jpg" },
+      { id: "x-egg-burguer", category: "Tradicionais", name: "X-Egg Burguer", description: "Pão, bife, ovo, mussarela, batata palha, alface, tomate e milho verde.", price: 16.90, image: "assets/burgers/x-egg-burguer.jpg" },
+      { id: "x-bacon", category: "Tradicionais", name: "X-Bacon", description: "Pão, bife, bacon, mussarela, batata palha, alface, tomate e milho verde.", price: 16.90, image: "assets/burgers/x-bacon.jpg" },
+      { id: "egg-bacon", category: "Tradicionais", name: "Egg Bacon", description: "Pão, bife, ovo, bacon, batata palha, alface, tomate e milho verde.", price: 17.90, image: "assets/burgers/egg-bacon.jpg" },
+      { id: "x-egg-bacon", category: "Tradicionais", name: "X-Egg Bacon", description: "Pão, bife, ovo, bacon, mussarela, batata palha, alface, tomate e milho verde.", price: 18.90, image: "assets/burgers/x-egg-bacon.jpg" },
+      { id: "x-tudo", category: "Tradicionais", name: "X-Tudo", description: "Pão, bife, ovo, mussarela, presunto, bacon, batata palha, alface, tomate e milho verde.", price: 19.90, image: "assets/burgers/x-tudo.jpg" },
+      { id: "x-tudao", category: "Tradicionais", name: "X-Tudão", description: "Pão, 2 bifes, ovo, mussarela, presunto, cheddar, bacon, batata palha, alface, tomate e milho verde.", price: 28.90, image: "assets/burgers/x-tudao.jpg" }
+    ];
+
+    const cart = new Map();
+    const currency = value => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function renderMenu() {
+      for (const category of ["Artesanais", "Tradicionais"]) {
+        const gridId = category === "Artesanais" ? "artesanais-grid" : "tradicionais-grid";
+        const items = MENU.filter(item => item.category === category);
+        document.getElementById(gridId).innerHTML = items.map(item => `
+          <article class="menu-item" data-product="${item.id}">
+            <img src="${item.image}" alt="${item.name} com fritas" loading="lazy">
+            <div class="menu-item-copy">
+              <div class="item-title"><h3>${item.name}</h3><span class="price-leader"></span><strong class="item-price"><small>R$</small>${item.price.toFixed(2).replace(".", ",")}</strong></div>
+              <p class="item-description">${item.description}</p>
+              <details>
+                <summary>+ Marcar adicionais</summary>
+                <div class="extra-options">${ADICIONAIS.map(extra => `<label class="extra-option"><input type="checkbox" value="${extra.id}" aria-label="${extra.name}, ${currency(extra.price)}"><span>${extra.name} + ${currency(extra.price)}</span></label>`).join("")}</div>
+              </details>
+              <div class="item-bottom"><small>${item.fries ? "🍟 Acompanha fritas" : "Feito na hora"}</small><button class="btn btn-yellow item-add" type="button">Adicionar</button></div>
+            </div>
+          </article>`).join("");
+      }
+      document.querySelectorAll(".item-add").forEach(button => button.addEventListener("click", () => {
+        const card = button.closest(".menu-item");
+        const extras = [...card.querySelectorAll(".extra-option input:checked")].map(input => input.value).sort();
+        addToCart(card.dataset.product, extras);
+        card.querySelectorAll(".extra-option input").forEach(input => { input.checked = false; });
+        card.querySelector("details").open = false;
+      }));
+      renderAdditions();
+    }
+
+    function renderAdditions() {
+      const markup = `<h3>Adicionais para turbinar o lanche</h3><div class="addition-chips">${ADICIONAIS.map(extra => `<span class="addition-chip">${extra.name} · ${currency(extra.price)}</span>`).join("")}</div><p class="menu-help">Marque os adicionais dentro de cada lanche antes de adicionar ao pedido.</p>`;
+      document.getElementById("additions-artesanais").innerHTML = markup;
+      document.getElementById("additions-tradicionais").innerHTML = markup;
+    }
+
+    function addToCart(productId, extraIds) {
+      const product = MENU.find(item => item.id === productId);
+      const extras = ADICIONAIS.filter(extra => extraIds.includes(extra.id));
+      const key = `${productId}|${extraIds.join(",")}`;
+      const entry = cart.get(key);
+      if (entry) entry.quantity += 1;
+      else cart.set(key, { key, product, extras, quantity: 1 });
+      renderCart();
+      showToast(`${product.name} adicionado ao carrinho.`);
+    }
+
+    function updateQuantity(key, delta) {
+      const entry = cart.get(key);
+      if (!entry) return;
+      entry.quantity += delta;
+      if (entry.quantity <= 0) cart.delete(key);
+      renderCart();
+    }
+
+    function totalFor(entry) {
+      return entry.product.price + entry.extras.reduce((sum, extra) => sum + extra.price, 0);
+    }
+
+    function renderCart() {
+      const entries = [...cart.values()];
+      document.getElementById("cart-count").textContent = entries.reduce((sum, entry) => sum + entry.quantity, 0);
+      const list = document.getElementById("cart-list");
+      list.innerHTML = entries.length ? entries.map(entry => `
+        <div class="cart-row">
+          <div><strong>${entry.product.name}</strong><small>${entry.extras.length ? `Adicionais: ${entry.extras.map(extra => extra.name).join(", ")} · ` : ""}${currency(totalFor(entry))} cada</small></div>
+          <div class="cart-qty"><button type="button" data-key="${entry.key}" data-delta="-1" aria-label="Remover um ${entry.product.name}">−</button><strong>${entry.quantity}</strong><button type="button" data-key="${entry.key}" data-delta="1" aria-label="Adicionar um ${entry.product.name}">+</button></div>
+        </div>`).join("") : '<p class="cart-empty">Seu carrinho está vazio. Escolha um lanche e adicione ao pedido. 🍔</p>';
+      list.querySelectorAll("[data-delta]").forEach(button => button.addEventListener("click", () => updateQuantity(button.dataset.key, Number(button.dataset.delta))));
+      const total = entries.reduce((sum, entry) => sum + totalFor(entry) * entry.quantity, 0);
+      document.getElementById("cart-total").textContent = currency(total);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timeout);
+      showToast.timeout = window.setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function renderHours() {
+      const days = Object.keys(HORARIOS);
+      const dayIndex = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long" }).format(new Date()).toLocaleLowerCase("pt-BR");
+      const body = document.getElementById("hours-table");
+      body.innerHTML = days.map(day => `<tr class="${day === dayIndex ? "today" : ""}"><td>${day.charAt(0).toUpperCase() + day.slice(1)}</td><td>${HORARIOS[day].map(([open, close]) => `${open}–${close}`).join(" · ")}</td></tr>`).join("");
+    }
+
+    function updateOpenStatus() {
+      const parts = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      const part = key => parts.find(item => item.type === key).value;
+      const today = part("weekday").toLocaleLowerCase("pt-BR");
+      const todayIndex = Object.keys(HORARIOS).indexOf(today);
+      const currentMinute = Number(part("hour")) * 60 + Number(part("minute"));
+      const minuteValue = time => {
+        const [hour, minute] = time.split(":").map(Number);
+        return hour * 60 + minute;
+      };
+      const isOpen = HORARIOS[today].some(([open, close]) => currentMinute >= minuteValue(open) && currentMinute < minuteValue(close));
+      const badge = document.getElementById("status-badge");
+      badge.classList.toggle("closed", !isOpen);
+      if (isOpen) {
+        document.getElementById("open-status").textContent = "Aberto agora";
+        return;
+      }
+      for (let offset = 0; offset < 7; offset += 1) {
+        const day = Object.keys(HORARIOS)[(todayIndex + offset) % 7];
+        const nextOpening = HORARIOS[day].find(([open]) => offset > 0 || minuteValue(open) > currentMinute);
+        if (nextOpening) {
+          const label = offset === 0 ? "hoje" : offset === 1 ? "amanhã" : day;
+          document.getElementById("open-status").textContent = `Fechado · abre ${label} às ${nextOpening[0]}`;
+          return;
+        }
+      }
+      document.getElementById("open-status").textContent = "Fechado";
+    }
+
+    function openWhatsApp(message) {
+      const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(link, "_blank", "noopener,noreferrer");
+    }
+
+    document.addEventListener("click", event => {
+      const link = event.target.closest(".whatsapp-link");
+      if (!link) return;
+      event.preventDefault();
+      openWhatsApp(link.dataset.message);
+    });
+
+    document.querySelectorAll(".menu-tab").forEach(tab => tab.addEventListener("click", () => {
+      document.querySelectorAll(".menu-tab").forEach(other => {
+        const selected = other === tab;
+        other.setAttribute("aria-selected", String(selected));
+        other.setAttribute("aria-pressed", String(selected));
+      });
+      document.getElementById("panel-artesanais").hidden = tab.dataset.category !== "Artesanais";
+      document.getElementById("panel-tradicionais").hidden = tab.dataset.category !== "Tradicionais";
+    }));
+
+    const cartOverlay = document.getElementById("cart-overlay");
+    function openCart() {
+      cartOverlay.classList.add("open");
+      cartOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("cart-close").focus();
+    }
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+      cartOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      document.getElementById("cart-open").focus();
+    }
+    document.getElementById("cart-open").addEventListener("click", openCart);
+    document.getElementById("cart-close").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", event => { if (event.target === cartOverlay) closeCart(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && cartOverlay.classList.contains("open")) closeCart(); });
+
+    document.getElementById("order-mode").addEventListener("change", event => {
+      document.getElementById("address-field").classList.toggle("checkout-hidden", event.target.value !== "Entrega");
+    });
+    document.getElementById("payment-method").addEventListener("change", event => {
+      document.getElementById("change-field").classList.toggle("checkout-hidden", event.target.value !== "Dinheiro");
+    });
+    document.getElementById("send-order").addEventListener("click", () => {
+      const entries = [...cart.values()];
+      if (!entries.length) {
+        showToast("Adicione pelo menos um lanche antes de enviar o pedido.");
+        return;
+      }
+      const name = document.getElementById("customer-name").value.trim();
+      const mode = document.getElementById("order-mode").value;
+      const address = document.getElementById("customer-address").value.trim();
+      const payment = document.getElementById("payment-method").value;
+      const changeFor = document.getElementById("change-for").value.trim();
+      const notes = document.getElementById("order-notes").value.trim();
+      const lines = entries.map(entry => {
+        const extrasText = entry.extras.length ? `\n   Adicionais: ${entry.extras.map(extra => `${extra.name} (+${currency(extra.price)})`).join(", ")}` : "";
+        return `• ${entry.quantity}x ${entry.product.name} — ${currency(totalFor(entry))} cada${extrasText}`;
+      });
+      const total = entries.reduce((sum, entry) => sum + totalFor(entry) * entry.quantity, 0);
+      const message = [
+        "Olá, 513 Music Bar! Gostaria de fazer um pedido:",
+        ...(name ? [`Nome: ${name}`] : []),
+        `Recebimento: ${mode}`,
+        ...(mode === "Entrega" && address ? [`Endereço: ${address}`] : []),
+        `Pagamento: ${payment}`,
+        ...(payment === "Dinheiro" && changeFor ? [`Troco para: ${changeFor}`] : []),
+        "Itens:",
+        ...lines,
+        `Total: ${currency(total)}`,
+        ...(notes ? [`Observações: ${notes}`] : [])
+      ].join("\n");
+      openWhatsApp(message);
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    menuToggle.addEventListener("click", () => {
+      const nav = document.getElementById("mobile-nav");
+      const opened = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(opened));
+      menuToggle.setAttribute("aria-label", opened ? "Fechar menu" : "Abrir menu");
+    });
+    document.querySelectorAll("#mobile-nav a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("mobile-nav").classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      }), { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    renderMenu();
+    renderHours();
+    renderCart();
+    updateOpenStatus();
+    window.setInterval(updateOpenStatus, 30000);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
